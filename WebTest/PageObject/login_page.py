@@ -21,44 +21,43 @@ class LoginPage(BasePages):
         self.m_register_submit_button = "//input[@id='register-button']"
 
 # login page functions
-    def enter_email(self, email):
-        self.fill_text(self.m_user_name_input_field, email)
+    async def enter_email(self, email):
+        await self.fill_text(self.m_user_name_input_field, email)
         return self
 
-    def enter_password(self, password):
-        self.fill_text(self.m_password_input_field, password)
+    async def enter_password(self, password):
+        await self.fill_text(self.m_password_input_field, password)
         return self
 
-    def click_on_submit_button(self):
-        self.click(self.m_submit_button)
+    async def click_on_submit_button(self):
+        await self.click(self.m_submit_button)
         return self
 
-    def is_home_page_displayed(self):
-        self.is_element_found(self.m_home_page_logo_by)
-        return True
+    async def is_home_page_displayed(self):
+        return await self.is_element_found(self.m_home_page_logo_by)
 
 #Register page functions
-    def click_on_register_nav_button(self):
-        self.click(self.m_register_button)
+    async def click_on_register_nav_button(self):
+        await self.click(self.m_register_button)
         return self
     
-    def enter_first_name(self, first_name):
-        self.fill_text(self.m_first_name_input_field, first_name)
+    async def enter_first_name(self, first_name):
+        await self.fill_text(self.m_first_name_input_field, first_name)
         return self
 
-    def enter_last_name(self, last_name):
-        self.fill_text(self.m_last_name_input_field, last_name)
+    async def enter_last_name(self, last_name):
+        await self.fill_text(self.m_last_name_input_field, last_name)
         return self
 
-    def enter_register_email(self, email):
-        self.fill_text(self.m_email_input_field, email)
+    async def enter_register_email(self, email):
+        await self.fill_text(self.m_email_input_field, email)
         return self
 
-    def enter_register_password(self, password, confirm_password):
-        self.fill_text(self.m_password_input_field, password)
-        self.fill_text(self.m_confirm_password_input_field, confirm_password)
+    async def enter_register_password(self, password, confirm_password):
+        await self.fill_text(self.m_password_input_field, password)
+        await self.fill_text(self.m_confirm_password_input_field, confirm_password)
         return self
 
-    def click_on_register_submit(self):
-        self.click(self.m_register_submit_button)
+    async def click_on_register_submit(self):
+        await self.click(self.m_register_submit_button)
         return self

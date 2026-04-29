@@ -1,4 +1,4 @@
-from playwright.sync_api import Page
+from playwright.async_api import Page
 
 from WebTest.PageObject.base_pages import BasePages
 
@@ -14,6 +14,6 @@ class BaseFlows:
     def get_current_url(self):
         return self.page.url
 
-    def navigate_to_url(self, url):
-        self.page.goto(url)
+    async def navigate_to_url(self, url):
+        await self.page.goto(url)
 

@@ -15,20 +15,18 @@ class SearchFlow(BaseFlows):
         super().__init__(page)
         self.home_page = HomePage(page)
 
-    def search_by_quary_flow(self, quary, sort_enum: "SearchFlow.SortBy")-> int:
-        self.home_page \
-            .enter_search_query(quary) \
-            .click_on_search_button()
-
-        self.home_page.click_on_sort_by_elemnt()
+    async def search_by_quary_flow(self, quary, sort_enum: "SearchFlow.SortBy") -> int:
+        await self.home_page.enter_search_query(quary)
+        await self.home_page.click_on_search_button()
+        await self.home_page.click_on_sort_by_elemnt()
         if sort_enum == self.SortBy.LOW_TO_HIGH:
-            self.home_page.click_on_sort_by_low_to_high()
+            await self.home_page.click_on_sort_by_low_to_high()
         elif sort_enum == self.SortBy.HIGH_TO_LOW:
-            self.home_page.click_on_sort_by_high_to_low()
+            await self.home_page.click_on_sort_by_high_to_low()
        
         else:
             raise ValueError(f"Unsupported sort enum: {sort_enum}")
-        products_count = self.home_page.get_products_count()
+        products_count = await self.home_page.get_products_count()
         return products_count
     
     

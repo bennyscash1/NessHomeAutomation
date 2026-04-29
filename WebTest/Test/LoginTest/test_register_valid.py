@@ -19,10 +19,11 @@ class TestRegisterWeb:
         self.password = "Qw762031!"
 
     @pytest.mark.webtest
-    def test_web_register(self, page):
+    @pytest.mark.asyncio
+    async def test_web_register(self, page):
         login_flow = LoginFlow(page)
-        login_flow.open_page(True, url=self.url)
+        await login_flow.open_page(True, url=self.url)
 
-        login_flow.do_valid_register(email= self.email, password= self.password)
+        await login_flow.do_valid_register(email=self.email, password=self.password)
 
-        assert login_flow.is_home_page_open()
+        assert await login_flow.is_home_page_open()

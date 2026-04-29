@@ -18,10 +18,11 @@ class TestLoginWeb:
         self.web_password = GetData.loaded_data[VarData.WebPassword]
 
     @pytest.mark.webtest
-    def test_login_web(self, page):
+    @pytest.mark.asyncio
+    async def test_login_web(self, page):
         login_flow = LoginFlow(page)
 
-        login_flow.open_page(True, url=self.url)
-        login_flow.do_valid_login(self.web_user_name, self.web_password)
+        await login_flow.open_page(True, url=self.url)
+        await login_flow.do_valid_login(self.web_user_name, self.web_password)
 
-        assert login_flow.is_home_page_open()
+        assert await login_flow.is_home_page_open()

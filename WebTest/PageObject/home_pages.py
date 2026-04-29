@@ -20,26 +20,26 @@ class HomePage(BasePages):
         self.m_product_items = "//div[@class='product-grid']"
         self.m_count_items = "//div[@class='item-box']"
 
-    def enter_search_query(self, query):
-        self.fill_text(self.m_search_input_field, query)
+    async def enter_search_query(self, query):
+        await self.fill_text(self.m_search_input_field, query)
         return self
-    def click_on_search_button(self):
-        self.click(self.m_search_button)
+    async def click_on_search_button(self):
+        await self.click(self.m_search_button)
         return self
 
-    def click_on_sort_by_elemnt(self):
-        self.click(self.m_sort_by_elemnt)
+    async def click_on_sort_by_elemnt(self):
+        await self.click(self.m_sort_by_elemnt)
         return self
-    def click_on_sort_by_low_to_high(self):
-        self.page.select_option(self.m_sort_by_elemnt, value=self.m_sort_price_low_high)
+    async def click_on_sort_by_low_to_high(self):
+        await self.page.select_option(self.m_sort_by_elemnt, value=self.m_sort_price_low_high)
         return self
-    def click_on_sort_by_high_to_low(self):
-        self.page.select_option(self.m_sort_by_elemnt, value=self.m_sort_price_high_low)
+    async def click_on_sort_by_high_to_low(self):
+        await self.page.select_option(self.m_sort_by_elemnt, value=self.m_sort_price_high_low)
         return self
 
     #result list functions
-    def get_products_count(self) -> int:
-        self.wait_for_element_visibility(self.m_product_items)
+    async def get_products_count(self) -> int:
+        await self.wait_for_element_visibility(self.m_product_items)
         products = self.page.locator(self.m_count_items)      
-        return products.count()
+        return await products.count()
     

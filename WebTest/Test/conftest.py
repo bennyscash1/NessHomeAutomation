@@ -4,14 +4,14 @@ from WebTest.WebInfra.web_driver_factory import WebDriverFactory
 
 
 @pytest.fixture
-def page():
+async def page():
     """
     Provide a Playwright page instance for WebTest tests and ensure
     the browser is closed after each test.
     """
-    factory = WebDriverFactory()
+    playwright, browser, page = await WebDriverFactory.create_driver()
     try:
-        yield factory.get_page()
+        yield page
     finally:
-        factory.close_browser()
+        await WebDriverFactory.close_driver(playwright, browser)
 
