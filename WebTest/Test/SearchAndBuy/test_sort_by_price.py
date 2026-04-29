@@ -18,4 +18,6 @@ class TestSortByPrice:
         login_flow = LoginFlow(page)
         login_flow.login_with_system_user()
         search_flow = SearchFlow(page)
-        search_flow.search_by_quary_flow("computer", SearchFlow.SortBy.LOW_TO_HIGH)
+        products_count = search_flow.search_by_quary_flow("computer", 
+        SearchFlow.SortBy.LOW_TO_HIGH)
+        assert products_count > 0, "No products found"

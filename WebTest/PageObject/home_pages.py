@@ -16,7 +16,10 @@ class HomePage(BasePages):
         self.m_sort_price_low_high = "https://demowebshop.tricentis.com/search?q=computer&orderby=10"
         self.m_sort_price_high_low = "https://demowebshop.tricentis.com/search?q=computer&orderby=11"
         self.m_sort_created_on = "//select[@id='products-orderby']/option[contains(@value, 'orderby=15')]"
-# login page functions
+
+        self.m_product_items = "//div[@class='product-grid']"
+        self.m_count_items = "//div[@class='item-box']"
+
     def enter_search_query(self, query):
         self.fill_text(self.m_search_input_field, query)
         return self
@@ -33,4 +36,10 @@ class HomePage(BasePages):
     def click_on_sort_by_high_to_low(self):
         self.page.select_option(self.m_sort_by_elemnt, value=self.m_sort_price_high_low)
         return self
+
+    #result list functions
+    def get_products_count(self) -> int:
+        self.wait_for_element_visibility(self.m_product_items)
+        products = self.page.locator(self.m_count_items)      
+        return products.count()
     

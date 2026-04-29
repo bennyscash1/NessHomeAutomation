@@ -3,42 +3,59 @@ import unittest
 
 class WeblocatoreFunction():
     DEFAULT_TIMEOUT_IN_SECONDS = 20.0
+    MAX_RETRY_ATTEMPTS = 3
+    RETRY_WAIT_MS = 700
+
     def __init__(self, page: Page):
         self.page = page
 
     def is_element_found(self, selector: str) -> bool:
-        try:
-            if self.page.is_visible(selector, timeout=self.DEFAULT_TIMEOUT_IN_SECONDS):
-                return True
-            else:
-                print(f"Element '{selector}' found in the DOM but not visible.")
-                return False
-        except TimeoutError:
-            print(f"Element '{selector}' not found within {self.DEFAULT_TIMEOUT_IN_SECONDS } seconds")
-            return False
+        timeout_ms = int(self.DEFAULT_TIMEOUT_IN_SECONDS * 1000)
+        for attempt in range(1, self.MAX_RETRY_ATTEMPTS + 1):
+            try:
+                if self.page.is_visible(selector, timeout=timeout_ms):
+                    return True
+                print(f"Element '{selector}' found in DOM but not visible (attempt {attempt}).")
+            except PlaywrightTimeoutError:
+                print(f"Element '{selector}' not found (attempt {attempt}).")
+
+            if attempt < self.MAX_RETRY_ATTEMPTS:
+                self.page.wait_for_timeout(self.RETRY_WAIT_MS)
+
+        return False
 
 
     def wait_for_element_visibility(self, selector):
         element_visible = self.is_element_found(selector)
-        element_details = f"Element {selector} search failed within {self.DEFAULT_TIMEOUT_IN_SECONDS } seconds"
-        self.assertTrue(element_visible, element_details)
+        if not element_visible:
+            raise AssertionError(
+                f"Element {selector} search failed after {self.MAX_RETRY_ATTEMPTS} attempts"
+            )
 
     def click(self, selector: str):
-        element_visible = self.is_element_found(selector)
-        if element_visible:
-            self.page.click(selector)
-        else:
-            element_details = f"Element {selector} click failed within {self.DEFAULT_TIMEOUT_IN_SECONDS } seconds"
-            self.assertTrue(element_visible, element_details)
+        for attempt in range(1, self.MAX_RETRY_ATTEMPTS + 1):
+            if self.is_element_found(selector):
+                self.page.click(selector)
+                return
+            if attempt < self.MAX_RETRY_ATTEMPTS:
+                self.page.wait_for_timeout(self.RETRY_WAIT_MS)
+
+        raise AssertionError(
+            f"Element {selector} click failed after {self.MAX_RETRY_ATTEMPTS} attempts"
+        )
 
     def fill_text(self, selector: str, text):
       #  self.page.fill(selector, text)
-        element_visible = self.is_element_found(selector)
-        if element_visible:
-            self.page.fill(selector, text)
-        else:
-            element_details = f"Element {selector} click failed within {self.DEFAULT_TIMEOUT_IN_SECONDS} seconds"
-            self.assertTrue(element_visible, element_details)
+        for attempt in range(1, self.MAX_RETRY_ATTEMPTS + 1):
+            if self.is_element_found(selector):
+                self.page.fill(selector, text)
+                return
+            if attempt < self.MAX_RETRY_ATTEMPTS:
+                self.page.wait_for_timeout(self.RETRY_WAIT_MS)
+
+        raise AssertionError(
+            f"Element {selector} fill failed after {self.MAX_RETRY_ATTEMPTS} attempts"
+        )
 
     def switch_to_frame(self, frame_selector):
         self.page.frame(frame_selector)
