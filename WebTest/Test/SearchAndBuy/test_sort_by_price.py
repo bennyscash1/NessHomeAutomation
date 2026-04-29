@@ -1,0 +1,21 @@
+import os
+import sys
+
+import pytest
+
+from WebTest.Flows.home_flow import SearchFlow
+import project_enviorment.GetData as GetData
+from WebTest.Flows.login_flow import LoginFlow
+from project_enviorment.GetData import VarData
+
+current_dir = os.path.dirname(os.path.abspath(__file__))
+root_dir = os.path.abspath(os.path.join(current_dir, "..", "..", ".."))
+sys.path.append(root_dir)
+
+class TestSortByPrice:
+    @pytest.mark.webtest
+    def test_sort_by_price(self, page):
+        login_flow = LoginFlow(page)
+        login_flow.login_with_system_user()
+        search_flow = SearchFlow(page)
+        search_flow.search_by_quary_flow("computer", SearchFlow.SortBy.LOW_TO_HIGH)

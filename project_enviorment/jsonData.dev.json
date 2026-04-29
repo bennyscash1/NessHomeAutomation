@@ -6,9 +6,9 @@
 
   },
   "WebUi": {
-    "WebUrl": "https://practicetestautomation.com/practice-test-login/",
-    "WebUserName": "student",
-    "WebPassword": "Password123"
+    "WebUrl": "https://demowebshop.tricentis.com/login",
+    "WebUserName": "bennyscash1@gmail.com",
+    "WebPassword": "Qw762031!"
   },
   "Mobile": {
     "ContactName": "בני",

@@ -9,9 +9,7 @@ from project_enviorment.GetData import VarData
 
 current_dir = os.path.dirname(os.path.abspath(__file__))
 root_dir = os.path.abspath(os.path.join(current_dir, "..", "..", ".."))
-
 sys.path.append(root_dir)
-
 
 class TestLoginWeb:
     def setup_method(self):
