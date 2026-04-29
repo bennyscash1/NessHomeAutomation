@@ -73,6 +73,12 @@ class WeblocatoreFunction():
         await self.wait_for_element_visibility(selector)
         return await self.page.get_attribute(selector, attribute)
 
+    async def GeneralScrollWeb(self, default_scroll_inch: float = 2):
+        pixels_per_inch = 96
+        scroll_pixels = int(default_scroll_inch * pixels_per_inch)
+        await self.page.evaluate("window.scrollBy(0, arguments[0]);", scroll_pixels)
+        return self
+
     # def mark_element(self, selector):
     #     color = "#0000FF"
     #     element_handle = self.page.query_selector(selector)

@@ -19,7 +19,11 @@ class HomePage(BasePages):
 
         self.m_product_items = "//div[@class='product-grid']"
         self.m_count_items = "//div[@class='item-box']"
+        self.m_add_to_cart_button = "//input[@value='Add to cart']"
 
+        self.navigation_to_cart = "//span[normalize-space()='Shopping cart']"
+        self.checkout_button = "//button[@id='checkout']"
+        self.terms_of_service = "//input[@id='termsofservice']"
     async def enter_search_query(self, query):
         await self.fill_text(self.m_search_input_field, query)
         return self
@@ -42,4 +46,18 @@ class HomePage(BasePages):
         await self.wait_for_element_visibility(self.m_product_items)
         products = self.page.locator(self.m_count_items)      
         return await products.count()
-    
+
+#add to cart functions
+    async def add_product_to_cart(self):
+        await self.click(self.m_add_to_cart_button)
+        return self
+
+    async def navigate_to_cart(self):
+        await self.click(self.navigation_to_cart)
+        return self
+    async def click_on_terms_of_service(self):
+        await self.click(self.terms_of_service)
+        return self
+    async def click_on_checkout_button(self):
+        await self.click(self.checkout_button)
+        return self
